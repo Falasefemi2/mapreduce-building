@@ -10,6 +10,16 @@ type KeyValue struct {
 	value string
 }
 
+type Document struct {
+	key   string
+	value string
+}
+
+type (
+	MapFunction    func(key string, value string) []KeyValue
+	ReduceFunction func(key string, values []string) string
+)
+
 func MapFunc(key string, value string) []KeyValue {
 	var results []KeyValue
 
