@@ -2,6 +2,7 @@ package main
 
 import (
 	"reflect"
+	"slices"
 	"testing"
 )
 
@@ -27,7 +28,7 @@ func TestMapFunc(t *testing.T) {
 			name:  "empty document",
 			key:   "document2",
 			value: "",
-			want:  []KeyValue{},
+			want:  nil,
 		},
 		{
 			name:  "repeated words",
@@ -45,7 +46,7 @@ func TestMapFunc(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			got := MapFunc(tt.key, tt.value)
 
-			if !reflect.DeepEqual(got, tt.want) {
+			if !slices.Equal(got, tt.want) {
 				t.Errorf("MapFunc() = %v, want %v", got, tt.want)
 			}
 		})

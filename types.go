@@ -13,9 +13,7 @@ type KeyValue struct {
 func MapFunc(key string, value string) []KeyValue {
 	var results []KeyValue
 
-	words := strings.Fields(value)
-
-	for _, word := range words {
+	for word := range strings.FieldsSeq(value) {
 		results = append(results, KeyValue{
 			key:   word,
 			value: "1",
