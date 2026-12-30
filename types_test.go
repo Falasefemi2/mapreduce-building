@@ -12,12 +12,17 @@ func TestMapFunc(t *testing.T) {
 		value string
 		want  []KeyValue
 	}{
-		{name: "multiple words", key: "document1", value: "Go is awesome Go", want: []KeyValue{
-			{key: "Go", value: "1"},
-			{key: "is", value: "1"},
-			{key: "awesome", value: "1"},
-			{key: "Go", value: "1"},
-		}},
+		{
+			name:  "multiple words",
+			key:   "document1",
+			value: "Go is awesome Go",
+			want: []KeyValue{
+				{key: "Go", value: "1"},
+				{key: "is", value: "1"},
+				{key: "awesome", value: "1"},
+				{key: "Go", value: "1"},
+			},
+		},
 		{
 			name:  "empty document",
 			key:   "document2",
