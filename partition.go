@@ -22,3 +22,22 @@ func PartitionKey(key string, numReducers int) (int, error) {
 	partition := hash.Sum32() % uint32(numReducers)
 	return int(partition), nil
 }
+
+func PartitionIntermediate(pairs []KeyValue, numReducers int) ([][]KeyValue, error) {
+	if numReducers <= 0 {
+		return nil, ErrInvalidNumReducers
+	}
+
+	intermediate := make([][]KeyValue, numReducers)
+
+	for _, kv := range pairs {
+		num, err := PartitionKey(kv.key, numReducers)
+		if err != nil {
+			return nil, err
+		}
+
+		intermediate[num] = append(intermediate[num], kv)
+	}
+
+	return intermediate, nil
+}
