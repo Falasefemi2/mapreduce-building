@@ -9,3 +9,15 @@ func GroupByKey(pairs []KeyValue) map[string][]string {
 
 	return values
 }
+
+func ExecuteReduceTask(pairs []KeyValue, reducer ReduceFunction) map[string]string {
+	result := make(map[string]string)
+	group := GroupByKey(pairs)
+
+	for key, value := range group {
+		reducedValue := reducer(key, value)
+		result[key] = reducedValue
+	}
+
+	return result
+}
