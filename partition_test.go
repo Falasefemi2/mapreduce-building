@@ -114,13 +114,12 @@ func TestPartitionIntermediate(t *testing.T) {
 				nil,
 				{
 					{key: "Go", value: "1"},
+					{key: "Java", value: "1"},
 					{key: "Go", value: "1"},
 					{key: "Python", value: "1"},
-				},
-				{
-					{key: "Java", value: "1"},
 					{key: "Java", value: "1"},
 				},
+				nil,
 			},
 		},
 		{
