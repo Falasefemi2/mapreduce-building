@@ -6,13 +6,13 @@ import (
 )
 
 type KeyValue struct {
-	key   string
-	value string
+	Key   string `json:"key"`
+	Value string `json:"value"`
 }
 
 type Document struct {
-	key   string
-	value string
+	Key   string `json:"key"`
+	Value string `json:"value"`
 }
 
 type (
@@ -25,8 +25,8 @@ func MapFunc(key string, value string) []KeyValue {
 
 	for word := range strings.FieldsSeq(value) {
 		results = append(results, KeyValue{
-			key:   word,
-			value: "1",
+			Key:   word,
+			Value: "1",
 		})
 	}
 

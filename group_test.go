@@ -15,9 +15,9 @@ func TestGroupByKey(t *testing.T) {
 		{
 			name: "multiple keys",
 			pairs: []KeyValue{
-				{key: "Go", value: "1"},
-				{key: "Java", value: "1"},
-				{key: "Go", value: "1"},
+				{Key: "Go", Value: "1"},
+				{Key: "Java", Value: "1"},
+				{Key: "Go", Value: "1"},
 			},
 			want: map[string][]string{
 				"Go":   {"1", "1"},
@@ -27,9 +27,9 @@ func TestGroupByKey(t *testing.T) {
 		{
 			name: "duplicate keys",
 			pairs: []KeyValue{
-				{key: "Go", value: "1"},
-				{key: "Go", value: "2"},
-				{key: "Go", value: "3"},
+				{Key: "Go", Value: "1"},
+				{Key: "Go", Value: "2"},
+				{Key: "Go", Value: "3"},
 			},
 			want: map[string][]string{
 				"Go": {"1", "2", "3"},
@@ -38,7 +38,7 @@ func TestGroupByKey(t *testing.T) {
 		{
 			name: "single pair",
 			pairs: []KeyValue{
-				{key: "Go", value: "1"},
+				{Key: "Go", Value: "1"},
 			},
 			want: map[string][]string{
 				"Go": {"1"},
@@ -52,8 +52,8 @@ func TestGroupByKey(t *testing.T) {
 		{
 			name: "empty key",
 			pairs: []KeyValue{
-				{key: "", value: "1"},
-				{key: "", value: "2"},
+				{Key: "", Value: "1"},
+				{Key: "", Value: "2"},
 			},
 			want: map[string][]string{
 				"": {"1", "2"},
@@ -62,7 +62,7 @@ func TestGroupByKey(t *testing.T) {
 		{
 			name: "empty value",
 			pairs: []KeyValue{
-				{key: "Go", value: ""},
+				{Key: "Go", Value: ""},
 			},
 			want: map[string][]string{
 				"Go": {""},
@@ -89,9 +89,9 @@ func TestExecuteReduceTask(t *testing.T) {
 		{
 			name: "multiple keys",
 			pairs: []KeyValue{
-				{key: "Go", value: "1"},
-				{key: "Java", value: "2"},
-				{key: "Go", value: "3"},
+				{Key: "Go", Value: "1"},
+				{Key: "Java", Value: "2"},
+				{Key: "Go", Value: "3"},
 			},
 			want: map[string]string{
 				"Go":   "4",
@@ -101,9 +101,9 @@ func TestExecuteReduceTask(t *testing.T) {
 		{
 			name: "duplicate keys",
 			pairs: []KeyValue{
-				{key: "Go", value: "1"},
-				{key: "Go", value: "2"},
-				{key: "Go", value: "3"},
+				{Key: "Go", Value: "1"},
+				{Key: "Go", Value: "2"},
+				{Key: "Go", Value: "3"},
 			},
 			want: map[string]string{
 				"Go": "6",
@@ -112,7 +112,7 @@ func TestExecuteReduceTask(t *testing.T) {
 		{
 			name: "single pair",
 			pairs: []KeyValue{
-				{key: "Go", value: "5"},
+				{Key: "Go", Value: "5"},
 			},
 			want: map[string]string{
 				"Go": "5",
@@ -141,10 +141,10 @@ func TestExecuteReduceTaskWithCustomReducer(t *testing.T) {
 	}
 
 	pairs := []KeyValue{
-		{key: "Go", value: "1"},
-		{key: "Java", value: "2"},
-		{key: "Go", value: "3"},
-		{key: "Go", value: "4"},
+		{Key: "Go", Value: "1"},
+		{Key: "Java", Value: "2"},
+		{Key: "Go", Value: "3"},
+		{Key: "Go", Value: "4"},
 	}
 
 	got := ExecuteReduceTask(pairs, countValues)

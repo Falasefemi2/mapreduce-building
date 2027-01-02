@@ -31,7 +31,7 @@ func PartitionIntermediate(pairs []KeyValue, numReducers int) ([][]KeyValue, err
 	intermediate := make([][]KeyValue, numReducers)
 
 	for _, kv := range pairs {
-		num, err := PartitionKey(kv.key, numReducers)
+		num, err := PartitionKey(kv.Key, numReducers)
 		if err != nil {
 			return nil, err
 		}

@@ -14,9 +14,9 @@ func TestRun(t *testing.T) {
 		{
 			name: "multiple documents",
 			documents: []Document{
-				{key: "doc1", value: "Go is awesome"},
-				{key: "doc2", value: "Go is powerful"},
-				{key: "doc3", value: "Go is fast"},
+				{Key: "doc1", Value: "Go is awesome"},
+				{Key: "doc2", Value: "Go is powerful"},
+				{Key: "doc3", Value: "Go is fast"},
 			},
 			want: map[string]string{
 				"Go":       "3",

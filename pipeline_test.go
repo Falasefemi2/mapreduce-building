@@ -20,9 +20,9 @@ func TestRunMapReduce(t *testing.T) {
 		{
 			name: "multiple documents",
 			documents: []Document{
-				{key: "doc1", value: "Go is awesome"},
-				{key: "doc2", value: "Go is powerful"},
-				{key: "doc3", value: "Go is fast"},
+				{Key: "doc1", Value: "Go is awesome"},
+				{Key: "doc2", Value: "Go is powerful"},
+				{Key: "doc3", Value: "Go is fast"},
 			},
 			numSplits:   2,
 			numReducers: 2,
@@ -39,10 +39,10 @@ func TestRunMapReduce(t *testing.T) {
 		{
 			name: "multiple splits",
 			documents: []Document{
-				{key: "doc1", value: "Go Go"},
-				{key: "doc2", value: "Java"},
-				{key: "doc3", value: "Go Java"},
-				{key: "doc4", value: "Python"},
+				{Key: "doc1", Value: "Go Go"},
+				{Key: "doc2", Value: "Java"},
+				{Key: "doc3", Value: "Go Java"},
+				{Key: "doc4", Value: "Python"},
 			},
 			numSplits:   2,
 			numReducers: 2,
@@ -57,8 +57,8 @@ func TestRunMapReduce(t *testing.T) {
 		{
 			name: "one reducer",
 			documents: []Document{
-				{key: "doc1", value: "Go is fast"},
-				{key: "doc2", value: "Go is powerful"},
+				{Key: "doc1", Value: "Go is fast"},
+				{Key: "doc2", Value: "Go is powerful"},
 			},
 			numSplits:   2,
 			numReducers: 1,
@@ -83,7 +83,7 @@ func TestRunMapReduce(t *testing.T) {
 		{
 			name: "zero splits",
 			documents: []Document{
-				{key: "doc1", value: "Go"},
+				{Key: "doc1", Value: "Go"},
 			},
 			numSplits:   0,
 			numReducers: 2,
@@ -94,7 +94,7 @@ func TestRunMapReduce(t *testing.T) {
 		{
 			name: "negative splits",
 			documents: []Document{
-				{key: "doc1", value: "Go"},
+				{Key: "doc1", Value: "Go"},
 			},
 			numSplits:   -1,
 			numReducers: 2,
@@ -105,7 +105,7 @@ func TestRunMapReduce(t *testing.T) {
 		{
 			name: "zero reducers",
 			documents: []Document{
-				{key: "doc1", value: "Go"},
+				{Key: "doc1", Value: "Go"},
 			},
 			numSplits:   2,
 			numReducers: 0,
@@ -116,7 +116,7 @@ func TestRunMapReduce(t *testing.T) {
 		{
 			name: "negative reducers",
 			documents: []Document{
-				{key: "doc1", value: "Go"},
+				{Key: "doc1", Value: "Go"},
 			},
 			numSplits:   2,
 			numReducers: -1,
